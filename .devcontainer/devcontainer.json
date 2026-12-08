@@ -1,17 +1,23 @@
 {
   "name": "Playwright Test Ortami",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "remoteEnv": {
-    "DISPLAY": ":1"
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "webPort": "6080"
+    }
   },
   "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
       "label": "noVNC Desktop",
-      "onAutoForward": "silent",
-      "visibility": "public"
+      "onAutoForward": "silent"
     }
   },
-  "postCreateCommand": "npx playwright install --with-deps chromium",
-  "postStartCommand": "nohup ./start-vnc.sh > /tmp/vnc.log 2>&1 &"
+  "postCreateCommand": "npm ci && npx playwright install --with-deps",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-playwright.playwright"]
+    }
+  }
 }
